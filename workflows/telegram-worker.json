@@ -1,0 +1,960 @@
+{
+  "name": "Process Patient Updates",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000001",
+      "name": "Poll Delivery Queue",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000002",
+      "name": "Claim Next Delivery",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        230,
+        220
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select dental_clinic.telegram_bridge('work', '{}'::jsonb) as result;",
+        "options": {
+          "connectionTimeout": 5
+        }
+      },
+      "notes": "PostgreSQL processes the next eligible receipt and leases at most one delivery per poll."
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000003",
+      "name": "Delivery Claimed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        460,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ Boolean($json.result?.delivery) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000004",
+      "name": "Check Callback ID",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        690,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ Boolean($json.result.delivery.answer_id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000005",
+      "name": "Acknowledge Callback",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        920,
+        40
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $('Claim Next Delivery').first().json.result.delivery.answer_id }}",
+        "additionalFields": {}
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000006",
+      "name": "Check Contact Request",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1150,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard[0]?.[0]?.request_contact === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000007",
+      "name": "Request Patient Contact",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1390,
+        40
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+        "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+        "replyMarkup": "replyKeyboard",
+        "replyKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "request_contact": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {
+          "resize_keyboard": true,
+          "one_time_keyboard": true
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000008",
+      "name": "Check Inline Buttons",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1390,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition",
+              "leftValue": "={{ Boolean($('Claim Next Delivery').first().json.result.delivery.keyboard.length) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000009",
+      "name": "Route Keyboard Family",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1610,
+        220
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 7,
+        "output": "={{ (()=>{const shape=$('Claim Next Delivery').first().json.result.delivery.keyboard.map(row=>row.length).join('');return [[\"1\",\"11\",\"111\",\"1111\",\"11111\",\"111111\",\"1111111\",\"11111111\",\"111111111\"],[\"2\",\"21\",\"211\",\"221\",\"222\",\"1211\",\"2111\",\"2211\",\"2221\",\"11211\"],[\"22111\",\"22211\",\"22221\",\"111211\",\"222111\",\"222211\",\"222221\",\"1111211\",\"11111211\",\"111111211\"],[\"311\",\"3111\",\"3211\",\"3311\",\"31111\",\"32111\",\"33111\",\"33211\",\"33311\",\"331111\",\"332111\",\"333111\",\"333211\"],[\"333311\",\"3331111\",\"3332111\",\"3333111\",\"3333211\",\"3333311\",\"33331111\",\"33332111\",\"33333111\",\"33333211\",\"33333311\",\"333331111\",\"333332111\"],[\"333333111\",\"333333211\",\"333333311\",\"3333331111\",\"3333332111\",\"3333333111\",\"3333333211\",\"3333333311\",\"33333331111\",\"33333332111\",\"33333333111\",\"33333333211\"]].findIndex(family=>family.includes(shape))+1;})() }}"
+      },
+      "notes": "Outputs select one of six bounded native keyboard families. Unknown shapes go to output 0."
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000077",
+      "name": "Reject Unsupported Shape",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json: {ok: false, error_code: 400}}];"
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000078",
+      "name": "Send Plain Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1610,
+        40
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+        "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000079",
+      "name": "Classify Delivery Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function telegramDeliveryOutcome(response, delivery) {\n    const result = { id: delivery.id, lease: delivery.lease, outcome: 'uncertain' };\n    if (response?.ok === true && Number.isSafeInteger(response.result?.message_id)\n        && response.result.message_id > 0) {\n        return { ...result, outcome: 'sent', message_id: response.result.message_id };\n    }\n    const description = typeof response?.error === 'string' ? response.error : '';\n    const confirmedRateLimit = /^Too Many Requests: retry after ([1-9][0-9]*)$/i.exec(description);\n    if ((response?.ok === false && response.error_code === 429) || confirmedRateLimit) {\n        const delay = confirmedRateLimit ? Number(confirmedRateLimit[1]) : response.parameters?.retry_after;\n        if (typeof delay === 'number' && delay > 2147483647) return { ...result, outcome: 'failed' };\n        return { ...result, outcome: 'retry', retry_after: Number.isSafeInteger(delay) && delay > 0 ? delay : 30 };\n    }\n    if ((response?.ok === false && [400, 401, 403].includes(response.error_code))\n        || /^Forbidden: bot was blocked by the user$/i.test(description)) {\n        result.outcome = 'failed';\n    }\n    return result;\n}\nreturn [{json: telegramDeliveryOutcome($input.first().json, $('Claim Next Delivery').first().json.result.delivery)}];"
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000080",
+      "name": "Record Delivery Result",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        2470,
+        220
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select dental_clinic.telegram_bridge('finish', $1::jsonb) as result;",
+        "options": {
+          "connectionTimeout": 5,
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500,
+      "notes": "Finish this outbox lease with the classified result. PostgreSQL schedules confirmed rate-limit retries and leaves ambiguous sends for reconciliation."
+    },
+    {
+      "id": "e28520ec-96d6-04f6-5783-a62a70e664b7",
+      "name": "Call Single-Column Keyboards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1870,
+        400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "dentalSendFamily01",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+            "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+            "keyboard": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard }}"
+          },
+          "schema": [
+            {
+              "id": "chat_id",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "type": "string"
+            },
+            {
+              "id": "keyboard",
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "8eae4112-a08e-197c-f0d8-023b3a332b1d",
+      "name": "Call Compact Two-Column Keyboards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1870,
+        528
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "dentalSendFamily02",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+            "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+            "keyboard": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard }}"
+          },
+          "schema": [
+            {
+              "id": "chat_id",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "type": "string"
+            },
+            {
+              "id": "keyboard",
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "ddac7f66-cf47-4346-68f4-a1d302464094",
+      "name": "Call Extended Two-Column Keyboards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1870,
+        656
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "dentalSendFamily03",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+            "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+            "keyboard": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard }}"
+          },
+          "schema": [
+            {
+              "id": "chat_id",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "type": "string"
+            },
+            {
+              "id": "keyboard",
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "eadffb9e-fa37-4cdc-a3fc-2e9f0b228002",
+      "name": "Call Compact Three-Column Keyboards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1870,
+        784
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "dentalSendFamily04",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+            "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+            "keyboard": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard }}"
+          },
+          "schema": [
+            {
+              "id": "chat_id",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "type": "string"
+            },
+            {
+              "id": "keyboard",
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "cf10ba7c-b6be-5c5e-2638-c556380cd330",
+      "name": "Call Standard Three-Column Keyboards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1870,
+        912
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "dentalSendFamily05",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+            "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+            "keyboard": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard }}"
+          },
+          "schema": [
+            {
+              "id": "chat_id",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "type": "string"
+            },
+            {
+              "id": "keyboard",
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "4ad301b3-d7c3-5f20-5925-195747c2e2bd",
+      "name": "Call Extended Three-Column Keyboards",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1870,
+        1040
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "dentalSendFamily06",
+          "mode": "id"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Claim Next Delivery').first().json.result.delivery.chat_id }}",
+            "text": "={{ $('Claim Next Delivery').first().json.result.delivery.text }}",
+            "keyboard": "={{ $('Claim Next Delivery').first().json.result.delivery.keyboard }}"
+          },
+          "schema": [
+            {
+              "id": "chat_id",
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "type": "string"
+            },
+            {
+              "id": "keyboard",
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "delivery-filter",
+      "name": "Project safe delivery fault",
+      "position": [
+        2200,
+        720
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state=$input.first().json.result?.status; if(!['failed','uncertain'].includes(state))return [];const id=String($('Claim Next Delivery').first().json.result?.delivery?.id??'');return /^[1-9]\\d{0,18}$/.test(id)?[{json:{type:'delivery',state,id}}]:[];"
+      }
+    },
+    {
+      "id": "delivery-record",
+      "name": "Record delivery diagnostic",
+      "position": [
+        2420,
+        720
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:46923/record",
+        "sendBody": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 12000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Poll Delivery Queue": {
+      "main": [
+        [
+          {
+            "node": "Claim Next Delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Next Delivery": {
+      "main": [
+        [
+          {
+            "node": "Delivery Claimed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delivery Claimed": {
+      "main": [
+        [
+          {
+            "node": "Check Callback ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Check Callback ID": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge Callback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Contact Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge Callback": {
+      "main": [
+        [
+          {
+            "node": "Check Contact Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Contact Request": {
+      "main": [
+        [
+          {
+            "node": "Request Patient Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Inline Buttons",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Patient Contact": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Inline Buttons": {
+      "main": [
+        [
+          {
+            "node": "Route Keyboard Family",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Plain Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Keyboard Family": {
+      "main": [
+        [
+          {
+            "node": "Reject Unsupported Shape",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Single-Column Keyboards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Compact Two-Column Keyboards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Extended Two-Column Keyboards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Compact Three-Column Keyboards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Standard Three-Column Keyboards",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call Extended Three-Column Keyboards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject Unsupported Shape": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Plain Reply": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Delivery Result": {
+      "main": [
+        [
+          {
+            "node": "Record Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Single-Column Keyboards": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Compact Two-Column Keyboards": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Extended Two-Column Keyboards": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Compact Three-Column Keyboards": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Standard Three-Column Keyboards": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Extended Three-Column Keyboards": {
+      "main": [
+        [
+          {
+            "node": "Classify Delivery Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Delivery Result": {
+      "main": [
+        [
+          {
+            "node": "Project safe delivery fault",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project safe delivery fault": {
+      "main": [
+        [
+          {
+            "node": "Record delivery diagnostic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveExecutionProgress": false,
+    "executionTimeout": 60,
+    "errorWorkflow": "DentalClinic28E1"
+  },
+  "id": "dentalPhase2Wr01",
+  "description": "Process the next eligible patient update in Supabase, then claim, deliver and finish one owned Telegram attempt."
+}

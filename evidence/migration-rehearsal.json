@@ -1,0 +1,85 @@
+{
+  "candidate": "5e7fbeb8186a5719fedeea67943cc87cf524e94b",
+  "status": "passed",
+  "relations": 65,
+  "baselineVersions": 19,
+  "finalVersions": 24,
+  "normalizedGrantorAttributions": 25,
+  "network": "none",
+  "targetStopped": true,
+  "tmpfsDiscarded": true,
+  "applied": [
+    {
+      "version": "20261129180000",
+      "sha256": "8284ded4ce7f356a433f7b01e1d24bbce4bc35c0e746230f7ac3db0479a24bf1"
+    },
+    {
+      "version": "20261205160000",
+      "sha256": "35e0476b4fc123c9fbf2020607572075ffa10e720fdde9f6cb198f84da3732d2"
+    },
+    {
+      "version": "20261205180000",
+      "sha256": "c1556b80b37862d4727b5b9d08860c8163b909d14632581456cb1682e37caf21"
+    },
+    {
+      "version": "20261207190000",
+      "sha256": "9687a8915c85b33041ffb1ccd7a952554f97e6b6426588a5f7be70fd5504e56a"
+    }
+  ],
+  "fifth": {
+    "baselineVersions": 23,
+    "finalVersions": 24,
+    "version": "20261210180000",
+    "path": "supabase/migrations/20261210180000_operator_dashboard_faults.sql",
+    "sha256": "1bfff02b7cbf8e38bd58dc9f783683fea28b9c4a19eb68cc35fd2b1c3d13949a",
+    "checks": {
+      "assistantRemainedOff": true,
+      "unmappedReaderDenied": true,
+      "legacyIngressCompatible": true,
+      "privateReportStorageRls": true,
+      "noDirectReportTableReads": true,
+      "staffCannotReadOrAckQueue": true,
+      "anonAndServiceCannotReport": true,
+      "doctorAndReceptionAllowlist": true,
+      "dashboardReportHasNoFreeText": true,
+      "retryBeforeAckAndIdempotentAck": true,
+      "threeNewSecurityDefinersLocked": true,
+      "restrictedWorkerReportProjection": true,
+      "aggregatesDuplicateDashboardReports": true,
+      "existingBookingQueueAndChairClaimsIdentical": true,
+      "existingRoutineDefinitionsAndACLIdentical": true,
+      "existingRlsAndTableACLIdentical": true
+    },
+    "ledger": [
+      "20261121151436",
+      "20261121213816",
+      "20261123210000",
+      "20261123211000",
+      "20261123212000",
+      "20261124120000",
+      "20261124130000",
+      "20261124140000",
+      "20261124150000",
+      "20261125100000",
+      "20261125101000",
+      "20261125102000",
+      "20261125110000",
+      "20261125111000",
+      "20261126120000",
+      "20261126200000",
+      "20261126201000",
+      "20261126202000",
+      "20261127125232",
+      "20261129180000",
+      "20261205160000",
+      "20261205180000",
+      "20261207190000",
+      "20261210180000"
+    ]
+  },
+  "checks": {
+    "existingRoutineGrantsPreserved": true,
+    "tableAclAndPoliciesPreserved": true,
+    "bookingQueueAndNoticesPreserved": true
+  }
+}

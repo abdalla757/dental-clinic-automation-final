@@ -1,0 +1,324 @@
+{
+  "name": "Report Workflow Failures",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000001",
+      "name": "Receive Workflow Failure",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "native-project",
+      "name": "Project native fault",
+      "position": [
+        240,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const event=$input.first().json;\nconst map={\"Receive Telegram Commands\":{\"kind\":\"ingress\",\"nodes\":[\"Receive Telegram Update\",\"Normalize Telegram Command\",\"Check Update Format\",\"Store Telegram Receipt\",\"Choose Receipt Status\",\"Acknowledge Stored Receipt\",\"Reject Malformed Update\",\"Report Receipt Unavailable\"]},\"Process Patient Updates\":{\"kind\":\"worker\",\"nodes\":[\"Poll Delivery Queue\",\"Claim Next Delivery\",\"Delivery Claimed\",\"Check Callback ID\",\"Acknowledge Callback\",\"Check Contact Request\",\"Request Patient Contact\",\"Check Inline Buttons\",\"Route Keyboard Family\",\"Reject Unsupported Shape\",\"Send Plain Reply\",\"Classify Delivery Result\",\"Record Delivery Result\",\"Call Single-Column Keyboards\",\"Call Compact Two-Column Keyboards\",\"Call Extended Two-Column Keyboards\",\"Call Compact Three-Column Keyboards\",\"Call Standard Three-Column Keyboards\",\"Call Extended Three-Column Keyboards\"]},\"Dental Clinic | Administrative Assistant Worker\":{\"kind\":\"assistant\",\"nodes\":[\"Poll assistant jobs\",\"Claim assistant job\",\"Job claimed\",\"Read published knowledge\",\"Build minimized context\",\"Published facts are available\",\"Select administrative facts\",\"OpenRouter Chat Model\",\"Structured Output Parser\",\"Validate and render facts\",\"Classify inference failure\",\"Choose deterministic fallback\",\"Complete assistant job\"]},\"Send Single-Column Keyboards\":{\"kind\":\"child\",\"nodes\":[\"Receive Single-Column Keyboards Request\",\"Select Single-Column Keyboards Layout\",\"Reject Unexpected Shape 1\",\"Send Inline 1\",\"Send Inline 1·1\",\"Send Inline 1·1·1\",\"Send Inline 1·1·1·1\",\"Send Inline 1·1·1·1·1\",\"Send Inline 1·1·1·1·1·1\",\"Send Inline 1·1·1·1·1·1·1\",\"Send Inline 1·1·1·1·1·1·1·1\",\"Send Inline 1·1·1·1·1·1·1·1·1\",\"Return Safe Delivery Result 1\"]},\"Send Compact Two-Column Keyboards\":{\"kind\":\"child\",\"nodes\":[\"Receive Compact Two-Column Keyboards Request\",\"Select Compact Two-Column Keyboards Layout\",\"Reject Unexpected Shape 2\",\"Send Inline 2\",\"Send Inline 2·1\",\"Send Inline 2·1·1\",\"Send Inline 2·2·1\",\"Send Inline 2·2·2\",\"Send Inline 1·2·1·1\",\"Send Inline 2·1·1·1\",\"Send Inline 2·2·1·1\",\"Send Inline 2·2·2·1\",\"Send Inline 1·1·2·1·1\",\"Return Safe Delivery Result 2\"]},\"Send Extended Two-Column Keyboards\":{\"kind\":\"child\",\"nodes\":[\"Receive Extended Two-Column Keyboards Request\",\"Select Extended Two-Column Keyboards Layout\",\"Reject Unexpected Shape 3\",\"Send Inline 2·2·1·1·1\",\"Send Inline 2·2·2·1·1\",\"Send Inline 2·2·2·2·1\",\"Send Inline 1·1·1·2·1·1\",\"Send Inline 2·2·2·1·1·1\",\"Send Inline 2·2·2·2·1·1\",\"Send Inline 2·2·2·2·2·1\",\"Send Inline 1·1·1·1·2·1·1\",\"Send Inline 1·1·1·1·1·2·1·1\",\"Send Inline 1·1·1·1·1·1·2·1·1\",\"Return Safe Delivery Result 3\"]},\"Send Compact Three-Column Keyboards\":{\"kind\":\"child\",\"nodes\":[\"Receive Compact Three-Column Keyboards Request\",\"Select Compact Three-Column Keyboards Layout\",\"Reject Unexpected Shape 4\",\"Send Inline 3·1·1\",\"Send Inline 3·1·1·1\",\"Send Inline 3·2·1·1\",\"Send Inline 3·3·1·1\",\"Send Inline 3·1·1·1·1\",\"Send Inline 3·2·1·1·1\",\"Send Inline 3·3·1·1·1\",\"Send Inline 3·3·2·1·1\",\"Send Inline 3·3·3·1·1\",\"Send Inline 3·3·1·1·1·1\",\"Send Inline 3·3·2·1·1·1\",\"Send Inline 3·3·3·1·1·1\",\"Send Inline 3·3·3·2·1·1\",\"Return Safe Delivery Result 4\"]},\"Send Standard Three-Column Keyboards\":{\"kind\":\"child\",\"nodes\":[\"Receive Standard Three-Column Keyboards Request\",\"Select Standard Three-Column Keyboards Layout\",\"Reject Unexpected Shape 5\",\"Send Inline 3·3·3·3·1·1\",\"Send Inline 3·3·3·1·1·1·1\",\"Send Inline 3·3·3·2·1·1·1\",\"Send Inline 3·3·3·3·1·1·1\",\"Send Inline 3·3·3·3·2·1·1\",\"Send Inline 3·3·3·3·3·1·1\",\"Send Inline 3·3·3·3·1·1·1·1\",\"Send Inline 3·3·3·3·2·1·1·1\",\"Send Inline 3·3·3·3·3·1·1·1\",\"Send Inline 3·3·3·3·3·2·1·1\",\"Send Inline 3·3·3·3·3·3·1·1\",\"Send Inline 3·3·3·3·3·1·1·1·1\",\"Send Inline 3·3·3·3·3·2·1·1·1\",\"Return Safe Delivery Result 5\"]},\"Send Extended Three-Column Keyboards\":{\"kind\":\"child\",\"nodes\":[\"Receive Extended Three-Column Keyboards Request\",\"Select Extended Three-Column Keyboards Layout\",\"Reject Unexpected Shape 6\",\"Send Inline 3·3·3·3·3·3·1·1·1\",\"Send Inline 3·3·3·3·3·3·2·1·1\",\"Send Inline 3·3·3·3·3·3·3·1·1\",\"Send Inline 3·3·3·3·3·3·1·1·1·1\",\"Send Inline 3·3·3·3·3·3·2·1·1·1\",\"Send Inline 3·3·3·3·3·3·3·1·1·1\",\"Send Inline 3·3·3·3·3·3·3·2·1·1\",\"Send Inline 3·3·3·3·3·3·3·3·1·1\",\"Send Inline 3·3·3·3·3·3·3·1·1·1·1\",\"Send Inline 3·3·3·3·3·3·3·2·1·1·1\",\"Send Inline 3·3·3·3·3·3·3·3·1·1·1\",\"Send Inline 3·3·3·3·3·3·3·3·2·1·1\",\"Return Safe Delivery Result 6\"]}};\nconst current=Object.hasOwn(map,event.workflow?.name)?map[event.workflow.name]:null;if(!current)return [];\nconst raw=event.execution?.lastNodeExecuted??event.execution?.error?.node?.name??event.trigger?.node?.name;\nconst stage=current.kind==='child'||(current.kind==='worker'&&current.nodes.includes(raw)&&raw.startsWith('Call '))?'delivery_subworkflow':current.nodes.includes(raw)?raw:null;\nconst id=String(event.execution?.id??'');\nreturn [{json:{type:'runtime',workflow:current.kind==='child'?'worker':current.kind,stage,trigger:!!event.trigger,executionId:/^[1-9]\\d{0,18}$/.test(id)?id:''}}];"
+      }
+    },
+    {
+      "id": "native-record",
+      "name": "Record native diagnostic",
+      "position": [
+        480,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:46923/record",
+        "sendBody": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 12000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "monitor-timer",
+      "name": "Poll dashboard reports",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        260
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "monitor-db",
+      "name": "Read restricted dashboard reports",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        240,
+        260
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select dental_clinic.clinic_claim_operator_dashboard_faults() as result;",
+        "options": {
+          "connectionTimeout": 5
+        }
+      }
+    },
+    {
+      "id": "monitor-ok",
+      "name": "Project healthy probe",
+      "position": [
+        480,
+        210
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const events=$input.first().json.result;return [{json:{health:Array.isArray(events),events:Array.isArray(events)?events:[]}}];"
+      }
+    },
+    {
+      "id": "monitor-error",
+      "name": "Project unavailable probe",
+      "position": [
+        480,
+        390
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{health:false}}];"
+      }
+    },
+    {
+      "id": "monitor-poll",
+      "name": "Claim sanitized diagnostics",
+      "position": [
+        720,
+        260
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:46923/poll",
+        "sendBody": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 12000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "monitor-ack",
+      "name": "Acknowledge persisted dashboard diagnostics",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        960,
+        165
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "select dental_clinic.clinic_ack_operator_dashboard_faults(array(select jsonb_array_elements_text($1::jsonb)::uuid)) as accepted;",
+        "options": {
+          "connectionTimeout": 5,
+          "queryReplacement": "={{ [JSON.stringify($json.accepted ?? [])] }}"
+        }
+      }
+    },
+    {
+      "id": "monitor-format",
+      "name": "Prepare owner alerts",
+      "position": [
+        960,
+        260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const enabled=false; const chat=\"\";\nfunction formatOwnerAlert(a, config) {\n    if (!/^[0-9a-f]{24}$/.test(a?.reference??'') || !Object.hasOwn(config.labels,a.component) ||\n        !config.operations.includes(a.operation) || !config.stages.includes(a.stage) || !config.reasons.includes(a.reason) ||\n        !Object.hasOwn(config.actions,a.recovery) || !['unknown','not_applicable','committed','not_committed'].includes(a.booking) ||\n        !['unknown','failed','uncertain'].includes(a.delivery) ||\n        !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(a.observedAt??'')) return null;\n    return [\n        'Dental Clinic · Operational alert','Component: '+config.labels[a.component],'Operation: '+a.operation,\n        'Stage: '+a.stage,'Reason: '+a.reason,'Reference: '+a.reference,'Observed UTC: '+a.observedAt,\n        'Booking: '+a.booking,'Delivery: '+a.delivery,'Safe action: '+config.actions[a.recovery],\n    ].join('\\n');\n}\nconst config={\"labels\":{\"supabase\":\"Supabase\",\"telegram\":\"Telegram\",\"n8n\":\"n8n\",\"assistant\":\"AI Assistant\",\"doctor_dashboard\":\"Doctor Dashboard\",\"reception_dashboard\":\"Receptionist Dashboard\"},\"actions\":{\"dashboard_render\":\"Reload the dashboard and verify the operation in the clinic record before taking any further action.\",\"dashboard_read\":\"Verify Supabase availability and refresh the staff view after recovery.\",\"dashboard_write\":\"Check the authoritative clinic record before repeating the action. Preserve the same request identity on an approved retry.\",\"ingest\":\"Check the durable receipt and allow the original retry path. Do not replay manually.\",\"send\":\"Inspect the existing outbox or reception Manual follow-up. Do not resend automatically.\",\"assistant\":\"Confirm the deterministic fallback and inspect the approved provider configuration privately.\",\"storage\":\"Verify the restricted Pooler connection and durable receipts before restoring intake. Do not replay.\",\"execution\":\"Inspect the authoritative receipt, booking and delivery state before retrying.\"},\"operations\":[\"dashboard_render\",\"staff_session\",\"read_schedule\",\"read_visit\",\"read_patient\",\"read_exceptions\",\"read_treatment\",\"read_availability\",\"change_appointment\",\"book_follow_up\",\"approve_treatment\",\"reject_treatment\",\"correct_visit\",\"correct_phone\",\"manage_unavailability\",\"Process Patient Updates\",\"Receive Telegram Commands\",\"Administrative Assistant Worker\",\"Restricted database probe\",\"ingress\",\"worker\",\"assistant\"],\"stages\":[\"Receive Telegram Update\",\"Normalize Telegram Command\",\"Check Update Format\",\"Store Telegram Receipt\",\"Choose Receipt Status\",\"Acknowledge Stored Receipt\",\"Reject Malformed Update\",\"Report Receipt Unavailable\",\"Poll Delivery Queue\",\"Claim Next Delivery\",\"Delivery Claimed\",\"Acknowledge Callback\",\"Request Patient Contact\",\"Route Keyboard Family\",\"Reject Unsupported Shape\",\"Send Plain Reply\",\"Classify Delivery Result\",\"Record Delivery Result\",\"delivery_subworkflow\",\"Poll assistant jobs\",\"Claim assistant job\",\"Read published knowledge\",\"Build minimized context\",\"Select administrative facts\",\"Validate and render facts\",\"Classify inference failure\",\"Complete assistant job\",\"render\",\"request_transport\",\"supabase_response\",\"record_delivery\",\"durable_receipt\",\"provider_or_output\",\"poll\",\"unavailable\"],\"reasons\":[\"transport_unavailable\",\"server_failure\",\"render_failure\",\"delivery_failed\",\"delivery_uncertain\",\"receipt_unavailable\",\"assistant_provider_or_output_failure\",\"restricted_monitor_probe_failed\",\"trigger_failure\",\"execution_failure\"]};\nconst alerts=$input.first().json.alerts; if(!enabled||!Array.isArray(alerts))return [];\nreturn alerts.flatMap(a=>{const text=formatOwnerAlert(a,config);return text?[{json:{chat,text}}]:[]});"
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000003",
+      "name": "Send Operator Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        260
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": false,
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "connections": {
+    "Receive Workflow Failure": {
+      "main": [
+        [
+          {
+            "node": "Project native fault",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project native fault": {
+      "main": [
+        [
+          {
+            "node": "Record native diagnostic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll dashboard reports": {
+      "main": [
+        [
+          {
+            "node": "Read restricted dashboard reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read restricted dashboard reports": {
+      "main": [
+        [
+          {
+            "node": "Project healthy probe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Project unavailable probe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project healthy probe": {
+      "main": [
+        [
+          {
+            "node": "Claim sanitized diagnostics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project unavailable probe": {
+      "main": [
+        [
+          {
+            "node": "Claim sanitized diagnostics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim sanitized diagnostics": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge persisted dashboard diagnostics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare owner alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare owner alerts": {
+      "main": [
+        [
+          {
+            "node": "Send Operator Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveExecutionProgress": false,
+    "executionTimeout": 60
+  },
+  "id": "DentalClinic28E1",
+  "description": "Report allowlisted workflow and execution metadata to an approved operator destination."
+}

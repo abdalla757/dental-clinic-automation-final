@@ -1,0 +1,25 @@
+{
+  "liveAcceptance": false,
+  "telegram": "emulator",
+  "openRouter": "emulator",
+  "priorBookingAndFollowUp": "RESULT.md",
+  "treatmentApprovedOnce": true,
+  "currentDoctorAndReceptionViews": true,
+  "priorVisitAndLinkedFollowupStillPresent": true,
+  "sanitizedOperatorAlertEmulator": true,
+  "assistantNativeModelEmulatorReply": true,
+  "assistantAdmission": "interactive Telegram emulator",
+  "assistantEarlierAttempt": {
+    "status": "failed",
+    "sendAttempts": 1,
+    "nativeJobFinished": true,
+    "publishedKnowledgeUsed": true
+  },
+  "latestAssistantDelivery": {
+    "responseUsesPublishedFacts": true,
+    "state": "sent",
+    "nativeProvider": "loopback emulator",
+    "sendAttempts": 1
+  },
+  "interactiveWebhookAcknowledgement": "caller timeout; database receipt reconciled without replay"
+}

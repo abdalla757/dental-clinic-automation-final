@@ -1,0 +1,1482 @@
+{
+  "id": "dentalSendFamily03",
+  "name": "Send Extended Two-Column Keyboards",
+  "description": "Render one fixed inline keyboard shape with the native Telegram credential and return only a classified transport result.",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4f8be6d7-44e5-47c8-b6ab-08a60ce43c57",
+      "name": "Receive Extended Two-Column Keyboards Request",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "chat_id",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "keyboard",
+              "type": "array"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2506179b-8bf7-f952-c0d7-b3d820a14c93",
+      "name": "Select Extended Two-Column Keyboards Layout",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 11,
+        "output": "={{ [\"22111\",\"22211\",\"22221\",\"111211\",\"222111\",\"222211\",\"222221\",\"1111211\",\"11111211\",\"111111211\"].indexOf($json.keyboard.map(row=>row.length).join(''))+1 }}"
+      }
+    },
+    {
+      "id": "16eb18fb-e0f2-3723-3052-c5eaedd31293",
+      "name": "Reject Unexpected Shape 3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        590,
+        -270
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{ok:false,error_code:400}}];"
+      }
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000029",
+      "name": "Send Inline 2·2·1·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        -45
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[0][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[1][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000030",
+      "name": "Send Inline 2·2·2·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        90
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[0][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[1][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[2][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000031",
+      "name": "Send Inline 2·2·2·2·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        225
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[0][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[1][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[2][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[3][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000038",
+      "name": "Send Inline 1·1·1·2·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        360
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[3][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000039",
+      "name": "Send Inline 2·2·2·1·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        495
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[0][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[1][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[2][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000040",
+      "name": "Send Inline 2·2·2·2·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        630
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[0][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[1][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[2][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[3][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000041",
+      "name": "Send Inline 2·2·2·2·2·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        765
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[0][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[1][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[2][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[3][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[4][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000048",
+      "name": "Send Inline 1·1·1·1·2·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        900
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[4][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[6][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[6][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000055",
+      "name": "Send Inline 1·1·1·1·1·2·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        1035
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[5][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[6][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[6][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[7][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[7][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "7e629633-8200-4fc3-86aa-000000000062",
+      "name": "Send Inline 1·1·1·1·1·1·2·1·1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        590,
+        1170
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[0][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[0][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[1][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[1][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[2][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[2][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[3][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[3][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[4][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[4][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[5][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[5][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[6][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[6][0].callback_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $json.keyboard[6][1].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[6][1].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[7][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[7][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $json.keyboard[8][0].text }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $json.keyboard[8][0].callback_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9caadcf4-ddbb-ffaf-92f6-f281fa52e227",
+      "name": "Return Safe Delivery Result 3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function telegramDeliveryOutcome(response, delivery) {\n    const result = { id: delivery.id, lease: delivery.lease, outcome: 'uncertain' };\n    if (response?.ok === true && Number.isSafeInteger(response.result?.message_id)\n        && response.result.message_id > 0) {\n        return { ...result, outcome: 'sent', message_id: response.result.message_id };\n    }\n    const description = typeof response?.error === 'string' ? response.error : '';\n    const confirmedRateLimit = /^Too Many Requests: retry after ([1-9][0-9]*)$/i.exec(description);\n    if ((response?.ok === false && response.error_code === 429) || confirmedRateLimit) {\n        const delay = confirmedRateLimit ? Number(confirmedRateLimit[1]) : response.parameters?.retry_after;\n        if (typeof delay === 'number' && delay > 2147483647) return { ...result, outcome: 'failed' };\n        return { ...result, outcome: 'retry', retry_after: Number.isSafeInteger(delay) && delay > 0 ? delay : 30 };\n    }\n    if ((response?.ok === false && [400, 401, 403].includes(response.error_code))\n        || /^Forbidden: bot was blocked by the user$/i.test(description)) {\n        result.outcome = 'failed';\n    }\n    return result;\n}\nconst classified=telegramDeliveryOutcome($input.first().json,{});\nif(classified.outcome==='sent')return [{json:{ok:true,result:{message_id:classified.message_id}}}];\nif(classified.outcome==='retry')return [{json:{ok:false,error_code:429,parameters:{retry_after:classified.retry_after}}}];\nif(classified.outcome==='failed')return [{json:{ok:false,error_code:400}}];\nreturn [{json:{}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Receive Extended Two-Column Keyboards Request": {
+      "main": [
+        [
+          {
+            "node": "Select Extended Two-Column Keyboards Layout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Extended Two-Column Keyboards Layout": {
+      "main": [
+        [
+          {
+            "node": "Reject Unexpected Shape 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 2·2·1·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 2·2·2·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 2·2·2·2·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 1·1·1·2·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 2·2·2·1·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 2·2·2·2·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 2·2·2·2·2·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 1·1·1·1·2·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 1·1·1·1·1·2·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Inline 1·1·1·1·1·1·2·1·1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject Unexpected Shape 3": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 2·2·1·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 2·2·2·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 2·2·2·2·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 1·1·1·2·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 2·2·2·1·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 2·2·2·2·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 2·2·2·2·2·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 1·1·1·1·2·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 1·1·1·1·1·2·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Inline 1·1·1·1·1·1·2·1·1": {
+      "main": [
+        [
+          {
+            "node": "Return Safe Delivery Result 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveExecutionProgress": false,
+    "executionTimeout": 60,
+    "errorWorkflow": "DentalClinic28E1",
+    "callerPolicy": "workflowsFromAList",
+    "callerIds": "dentalPhase2Wr01"
+  },
+  "pinData": {}
+}
